@@ -1,0 +1,720 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-sans,system-ui,sans-serif);color:var(--color-text-primary);}
+.top-bar{background:var(--color-background-primary);border-bottom:2px solid #C4933F;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:52px;border-radius:var(--border-radius-lg) var(--border-radius-lg) 0 0;}
+.brand{display:flex;align-items:center;gap:10px;}
+.mono{width:30px;height:30px;border:1.5px solid #C4933F;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#C4933F;}
+.brand-name{font-size:12px;font-weight:500;color:var(--color-text-secondary);letter-spacing:0.06em;text-transform:uppercase;}
+.brand-sub{font-size:11px;color:var(--color-text-tertiary);letter-spacing:0.07em;text-transform:uppercase;}
+.meta-r{text-align:right;}
+.meta-name{font-size:12px;font-weight:500;}
+.meta-role{font-size:10px;color:#C4933F;letter-spacing:0.06em;text-transform:uppercase;}
+.nav{background:var(--color-background-secondary);display:flex;overflow-x:auto;border-bottom:0.5px solid var(--color-border-tertiary);}
+.nt{padding:11px 15px;font-size:11px;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;color:var(--color-text-tertiary);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;}
+.nt:hover{color:var(--color-text-secondary);}
+.nt.active{color:var(--color-text-primary);border-bottom-color:#C4933F;}
+.page{display:none;padding:1.5rem;}
+.page.active{display:block;}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:0.5px solid var(--color-border-tertiary);}
+.pt{font-size:20px;font-weight:500;line-height:1.2;}
+.ps{font-size:12px;color:var(--color-text-secondary);margin-top:3px;}
+.badge{padding:3px 9px;border-radius:20px;font-size:10px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;}
+.b-s{background:var(--color-background-success);color:var(--color-text-success);}
+.b-w{background:var(--color-background-warning);color:var(--color-text-warning);}
+.b-d{background:var(--color-background-danger);color:var(--color-text-danger);}
+.b-i{background:var(--color-background-info);color:var(--color-text-info);}
+.b-n{background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary);}
+.b-g{background:#FAF3E0;color:#854F0B;border:0.5px solid rgba(196,147,63,0.3);}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1.25rem;}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:0.5px solid var(--color-border-tertiary);}
+.ct{font-size:13px;font-weight:500;}
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;margin-bottom:1.25rem;}
+.three-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:1.25rem;margin-bottom:1.25rem;}
+.four-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:1.5rem;}
+.metric{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;position:relative;overflow:hidden;}
+.metric::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:#C4933F;}
+.ml{font-size:10px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:5px;}
+.mv{font-size:24px;font-weight:500;line-height:1;font-family:var(--font-mono);}
+.md{font-size:11px;color:var(--color-text-tertiary);margin-top:3px;}
+.md.up{color:var(--color-text-success);}
+.md.dn{color:var(--color-text-danger);}
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{font-size:10px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-secondary);padding:8px 10px;text-align:left;border-bottom:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);}
+.tbl td{font-size:12px;padding:9px 10px;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:middle;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:var(--color-background-secondary);}
+.block{border-left:2px solid #C4933F;padding:9px 12px;margin-bottom:9px;background:var(--color-background-secondary);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;}
+.bt{font-size:12px;font-weight:500;margin-bottom:2px;}
+.bb{font-size:11px;color:var(--color-text-secondary);line-height:1.5;}
+.sec{font-size:10px;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:#854F0B;margin-bottom:8px;margin-top:14px;padding-bottom:3px;border-bottom:0.5px solid rgba(196,147,63,0.3);}
+.sec:first-child{margin-top:0;}
+.field{display:flex;gap:12px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.field:last-child{border-bottom:none;}
+.fl{font-size:10px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--color-text-secondary);width:155px;flex-shrink:0;padding-top:2px;}
+.fv{font-size:12px;flex:1;line-height:1.5;}
+.step-row{display:flex;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.step-row:last-child{border-bottom:none;}
+.snum{width:26px;height:26px;border-radius:50%;background:var(--color-background-primary);border:1.5px solid #C4933F;color:#854F0B;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;}
+.sbody{flex:1;}
+.stitle{font-size:12px;font-weight:500;margin-bottom:2px;}
+.sdesc{font-size:11px;color:var(--color-text-secondary);line-height:1.5;}
+.alert{border-radius:var(--border-radius-md);padding:10px 14px;margin-bottom:1.25rem;display:flex;gap:10px;align-items:flex-start;}
+.abar{width:3px;border-radius:2px;align-self:stretch;flex-shrink:0;}
+.abody{flex:1;}
+.atitle{font-size:12px;font-weight:500;margin-bottom:2px;}
+.adesc{font-size:11px;line-height:1.5;}
+.a-w{background:var(--color-background-warning);}
+.a-w .abar{background:var(--color-text-warning);}
+.a-w .atitle,.a-w .adesc{color:var(--color-text-warning);}
+.a-i{background:var(--color-background-info);}
+.a-i .abar{background:var(--color-text-info);}
+.a-i .atitle,.a-i .adesc{color:var(--color-text-info);}
+.a-s{background:var(--color-background-success);}
+.a-s .abar{background:var(--color-text-success);}
+.a-s .atitle,.a-s .adesc{color:var(--color-text-success);}
+.pb-wrap{width:100%;background:var(--color-border-tertiary);border-radius:3px;height:5px;overflow:hidden;}
+.pb{height:5px;border-radius:3px;}
+.pb-g{background:var(--color-text-success);}
+.pb-a{background:var(--color-text-warning);}
+.pb-r{background:var(--color-text-danger);}
+.kri-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.kri-row:last-child{border-bottom:none;}
+.kri-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.kri-body{flex:1;}
+.kri-name{font-size:12px;font-weight:500;}
+.kri-meta{font-size:11px;color:var(--color-text-secondary);margin-top:1px;}
+.kri-val{font-family:var(--font-mono);font-size:13px;font-weight:500;text-align:right;flex-shrink:0;}
+.kri-trend{font-size:11px;flex-shrink:0;width:20px;text-align:center;}
+.scenario-card{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:1rem;margin-bottom:10px;}
+.sc-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+.sc-title{font-size:12px;font-weight:500;}
+.sc-body{font-size:11px;color:var(--color-text-secondary);line-height:1.5;}
+.sc-impacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.sc-impact{font-size:10px;padding:2px 8px;border-radius:20px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary);}
+.ctrl-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.ctrl-row:last-child{border-bottom:none;}
+.ctrl-eff{width:52px;height:52px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:16px;font-weight:500;flex-shrink:0;}
+.ce-high{background:var(--color-background-success);color:var(--color-text-success);}
+.ce-med{background:var(--color-background-warning);color:var(--color-text-warning);}
+.ce-low{background:var(--color-background-danger);color:var(--color-text-danger);}
+.ctrl-body{flex:1;}
+.ctrl-name{font-size:12px;font-weight:500;margin-bottom:2px;}
+.ctrl-desc{font-size:11px;color:var(--color-text-secondary);line-height:1.5;}
+.loss-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.loss-row:last-child{border-bottom:none;}
+.loss-bar-wrap{flex:1;height:8px;background:var(--color-border-tertiary);border-radius:3px;overflow:hidden;}
+.loss-bar{height:8px;border-radius:3px;}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Risk Management Artifacts — Full Library — Divan Gerber Head of GRC — ISO 31000 aligned</h2>
+
+<div>
+<div class="top-bar">
+  <div class="brand">
+    <div class="mono">DG</div>
+    <div>
+      <div class="brand-name">Risk Management Artifacts</div>
+      <div class="brand-sub">ISO 31000 · Group risk register · KRI library · Stress testing · Control register · Loss database</div>
+    </div>
+  </div>
+  <div class="meta-r">
+    <div class="meta-name">Divan Gerber</div>
+    <div class="meta-role">Head of GRC</div>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="nt active" onclick="showRM('overview')">Overview</div>
+  <div class="nt" onclick="showRM('methodology')">Methodology</div>
+  <div class="nt" onclick="showRM('buregisters')">BU risk registers</div>
+  <div class="nt" onclick="showRM('kri')">KRI library</div>
+  <div class="nt" onclick="showRM('tolerance')">Tolerance limits</div>
+  <div class="nt" onclick="showRM('stress')">Stress testing</div>
+  <div class="nt" onclick="showRM('controls')">Control register</div>
+  <div class="nt" onclick="showRM('lossdb')">Loss database</div>
+  <div class="nt" onclick="showRM('emerging')">Emerging risks</div>
+  <div class="nt" onclick="showRM('culture')">Risk culture</div>
+</div>
+
+<!-- OVERVIEW -->
+<div id="rm-overview" class="page active">
+  <div class="ph">
+    <div>
+      <div class="pt">Risk management artifact index</div>
+      <div class="ps">Document R-01 to R-10 · ISO 31000:2018 aligned · Owner: Divan Gerber / Risk Manager · FY 2025</div>
+    </div>
+    <span class="badge b-g">10 artifacts</span>
+  </div>
+
+  <div class="four-col">
+    <div class="metric"><div class="ml">Total risk artifacts</div><div class="mv">10</div><div class="md">ISO 31000 aligned</div></div>
+    <div class="metric"><div class="ml">Group risk register items</div><div class="mv">42</div><div class="md dn">3 critical</div></div>
+    <div class="metric"><div class="ml">KRIs monitored</div><div class="mv">24</div><div class="md">Monthly tracking</div></div>
+    <div class="metric"><div class="ml">Controls assessed</div><div class="mv">68</div><div class="md up">Quarterly review</div></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Risk management artifact register</span><span class="badge b-n">Master index</span></div>
+    <table class="tbl">
+      <thead><tr><th>Ref</th><th>Artifact</th><th>Type</th><th>Owner</th><th>Approval</th><th>Review cycle</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">R-01</td><td>Risk Management Methodology Guide</td><td><span class="badge b-i" style="font-size:9px;">Framework</span></td><td>Risk Manager</td><td>Board</td><td>Annual</td><td><span class="badge b-s">Current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">R-02</td><td>Group Risk Register</td><td><span class="badge b-i" style="font-size:9px;">Register</span></td><td>Risk Manager</td><td>ARC</td><td>Quarterly</td><td><span class="badge b-s">Q2 current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">R-03</td><td>Business Unit Risk Registers (3)</td><td><span class="badge b-i" style="font-size:9px;">Register</span></td><td>HODs + GRC</td><td>GRC Committee</td><td>Quarterly</td><td><span class="badge b-w">1 outdated</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">R-04</td><td>Key Risk Indicator (KRI) Library</td><td><span class="badge b-i" style="font-size:9px;">Library</span></td><td>Risk Manager</td><td>ARC</td><td>Annual + monthly monitor</td><td><span class="badge b-s">Current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">R-05</td><td>Risk Tolerance Limits Schedule</td><td><span class="badge b-i" style="font-size:9px;">Schedule</span></td><td>Divan Gerber</td><td>Board</td><td>Annual</td><td><span class="badge b-s">Current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">R-06</td><td>Stress Testing &amp; Scenario Analysis Report</td><td><span class="badge b-i" style="font-size:9px;">Report</span></td><td>Risk Manager</td><td>ARC</td><td>Annual + ad hoc</td><td><span class="badge b-s">FY24 complete</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">R-07</td><td>Control Effectiveness Assessment Register</td><td><span class="badge b-i" style="font-size:9px;">Register</span></td><td>Risk Manager + HODs</td><td>ARC</td><td>Quarterly</td><td><span class="badge b-s">Current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">R-08</td><td>Risk Event &amp; Loss Database</td><td><span class="badge b-i" style="font-size:9px;">Database</span></td><td>Risk Manager</td><td>ARC</td><td>Live + quarterly summary</td><td><span class="badge b-s">Active</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">R-09</td><td>Emerging Risk Watch List</td><td><span class="badge b-i" style="font-size:9px;">Watch list</span></td><td>Divan Gerber</td><td>GRC Committee</td><td>Quarterly</td><td><span class="badge b-s">Current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">R-10</td><td>Risk Culture Survey &amp; Results</td><td><span class="badge b-i" style="font-size:9px;">Survey</span></td><td>Divan Gerber / HR</td><td>Board</td><td>Annual</td><td><span class="badge b-w">FY25 planned Q4</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="ch"><span class="ct">Risk portfolio — Q2 2025 snapshot</span></div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;">
+        <div style="text-align:center;padding:10px 6px;background:var(--color-background-danger);border-radius:var(--border-radius-md);"><div style="font-family:var(--font-mono);font-size:22px;font-weight:500;color:var(--color-text-danger);">3</div><div style="font-size:10px;font-weight:500;color:var(--color-text-danger);text-transform:uppercase;letter-spacing:0.06em;">Critical</div></div>
+        <div style="text-align:center;padding:10px 6px;background:var(--color-background-warning);border-radius:var(--border-radius-md);"><div style="font-family:var(--font-mono);font-size:22px;font-weight:500;color:var(--color-text-warning);">4</div><div style="font-size:10px;font-weight:500;color:var(--color-text-warning);text-transform:uppercase;letter-spacing:0.06em;">High</div></div>
+        <div style="text-align:center;padding:10px 6px;background:var(--color-background-info);border-radius:var(--border-radius-md);"><div style="font-family:var(--font-mono);font-size:22px;font-weight:500;color:var(--color-text-info);">8</div><div style="font-size:10px;font-weight:500;color:var(--color-text-info);text-transform:uppercase;letter-spacing:0.06em;">Medium</div></div>
+        <div style="text-align:center;padding:10px 6px;background:var(--color-background-success);border-radius:var(--border-radius-md);"><div style="font-family:var(--font-mono);font-size:22px;font-weight:500;color:var(--color-text-success);">27</div><div style="font-size:10px;font-weight:500;color:var(--color-text-success);text-transform:uppercase;letter-spacing:0.06em;">Low</div></div>
+      </div>
+      <div style="height:5px;background:var(--color-border-tertiary);border-radius:3px;overflow:hidden;display:flex;margin-bottom:6px;">
+        <div style="width:7%;background:var(--color-text-danger);"></div>
+        <div style="width:10%;background:var(--color-text-warning);"></div>
+        <div style="width:19%;background:var(--color-text-info);"></div>
+        <div style="width:64%;background:var(--color-text-success);"></div>
+      </div>
+      <div style="font-size:11px;color:var(--color-text-secondary);">Critical risks reduced from 5 (Q4 2024) to 3 (Q2 2025) — consistent downward trend over 3 quarters. Target: 0 critical by Q4 2025.</div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="ct">Risk programme health indicators</span></div>
+      <div style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span style="color:var(--color-text-secondary);">Risk register completeness</span><span style="font-family:var(--font-mono);font-weight:500;">93%</span></div>
+        <div class="pb-wrap"><div class="pb pb-g" style="width:93%;"></div></div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span style="color:var(--color-text-secondary);">Critical risks with treatment plans</span><span style="font-family:var(--font-mono);font-weight:500;">100%</span></div>
+        <div class="pb-wrap"><div class="pb pb-g" style="width:100%;"></div></div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span style="color:var(--color-text-secondary);">KRI thresholds monitored monthly</span><span style="font-family:var(--font-mono);font-weight:500;">24 / 24</span></div>
+        <div class="pb-wrap"><div class="pb pb-g" style="width:100%;"></div></div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span style="color:var(--color-text-secondary);">BU risk registers — current</span><span style="font-family:var(--font-mono);font-weight:500;">2 / 3</span></div>
+        <div class="pb-wrap"><div class="pb pb-a" style="width:67%;"></div></div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span style="color:var(--color-text-secondary);">Controls tested this quarter</span><span style="font-family:var(--font-mono);font-weight:500;">68%</span></div>
+        <div class="pb-wrap"><div class="pb pb-a" style="width:68%;"></div></div>
+      </div>
+      <div style="margin-bottom:0;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span style="color:var(--color-text-secondary);">Risk appetite breaches</span><span style="font-family:var(--font-mono);font-weight:500;">2 active</span></div>
+        <div class="pb-wrap"><div class="pb pb-r" style="width:15%;"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- METHODOLOGY -->
+<div id="rm-methodology" class="page">
+  <div class="ph">
+    <div>
+      <div class="pt">Risk management methodology guide</div>
+      <div class="ps">Document R-01 · Version 3.0 · Owner: Risk Manager (Thabo Mokoena) · Board approved · ISO 31000:2018</div>
+    </div>
+    <span class="badge b-s">Current — v3.0</span>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="ch"><span class="ct">ISO 31000 risk management process</span></div>
+      <div class="step-row">
+        <div class="snum">1</div>
+        <div class="sbody"><div class="stitle">Establish context</div><div class="sdesc">Define the internal and external context in which risk management operates. Set risk criteria and thresholds. Align to Group Risk Appetite Statement approved by the Board. Review context annually and after material changes.</div></div>
+      </div>
+      <div class="step-row">
+        <div class="snum">2</div>
+        <div class="sbody"><div class="stitle">Risk identification</div><div class="sdesc">Systematic identification of all risks that could affect Group objectives. Methods: workshops with HODs, process mapping, regulatory scanning, incident analysis, peer benchmarking, and horizon scanning. All risks recorded in the Group Risk Register.</div></div>
+      </div>
+      <div class="step-row">
+        <div class="snum">3</div>
+        <div class="sbody"><div class="stitle">Risk analysis</div><div class="sdesc">Assess inherent risk (pre-control) by scoring impact (1–5) and likelihood (1–5). Apply velocity modifier (+5% per velocity point above 1). Document control environment. Calculate residual risk (post-control) by applying control effectiveness reduction.</div></div>
+      </div>
+      <div class="step-row">
+        <div class="snum">4</div>
+        <div class="sbody"><div class="stitle">Risk evaluation</div><div class="sdesc">Compare residual risk scores against the Risk Appetite Statement and Tolerance Limits Schedule. Classify as Critical (17–25), High (12–16), Medium (8–11), or Low (1–7). Critical and High risks escalated to ARC. All risks with named owners.</div></div>
+      </div>
+      <div class="step-row">
+        <div class="snum">5</div>
+        <div class="sbody"><div class="stitle">Risk treatment</div><div class="sdesc">Four treatment options: Avoid (cease the activity), Reduce (implement additional controls), Transfer (insurance or contractual), or Accept (within appetite, monitored). All critical and high risks require a documented treatment plan with owner, actions, and target date.</div></div>
+      </div>
+      <div class="step-row">
+        <div class="snum">6</div>
+        <div class="sbody"><div class="stitle">Monitor, review and report</div><div class="sdesc">KRIs monitored monthly. Risk register reviewed quarterly. ARC receives full risk report each quarter. Board receives annual risk summary. KRI breaches trigger immediate escalation to Divan Gerber within 24 hours of detection.</div></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card" style="margin-bottom:1.25rem;">
+        <div class="ch"><span class="ct">Risk scoring model</span></div>
+        <div class="sec">Impact scale (1–5)</div>
+        <div class="field"><div class="fl">1 — Insignificant</div><div class="fv">Negligible financial loss (&lt;R100K). No regulatory impact. Resolved internally.</div></div>
+        <div class="field"><div class="fl">2 — Minor</div><div class="fv">Financial loss R100K–R500K. Minor regulatory query. Limited reputational effect.</div></div>
+        <div class="field"><div class="fl">3 — Moderate</div><div class="fv">Financial loss R500K–R2M. Regulatory notice possible. Some reputational damage.</div></div>
+        <div class="field"><div class="fl">4 — Major</div><div class="fv">Financial loss R2M–R10M. Regulatory sanction likely. Significant reputational impact.</div></div>
+        <div class="field"><div class="fl">5 — Catastrophic</div><div class="fv">Financial loss &gt;R10M. Licence suspension risk. Material reputational damage. CEO and Board notified immediately.</div></div>
+
+        <div class="sec">Likelihood scale (1–5)</div>
+        <div class="field"><div class="fl">1 — Rare</div><div class="fv">Less than once in 10 years. Only in exceptional circumstances.</div></div>
+        <div class="field"><div class="fl">2 — Unlikely</div><div class="fv">Once in 5–10 years. Has occurred at peer institutions.</div></div>
+        <div class="field"><div class="fl">3 — Possible</div><div class="fv">Once in 2–5 years. Could occur, some history of occurrence.</div></div>
+        <div class="field"><div class="fl">4 — Likely</div><div class="fv">Once in 1–2 years. Has occurred previously within the Group.</div></div>
+        <div class="field"><div class="fl">5 — Almost certain</div><div class="fv">More than once per year. Occurring or expected imminently.</div></div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><span class="ct">Risk categories — taxonomy</span></div>
+        <div class="field"><div class="fl">Compliance risk</div><div class="fv">Regulatory breaches, licensing failures, submission errors, FICA / CISCA violations</div></div>
+        <div class="field"><div class="fl">Operational risk</div><div class="fv">Process failures, system outages, human error, fraud, third-party failures</div></div>
+        <div class="field"><div class="fl">Technology / cyber</div><div class="fv">Data breaches, ransomware, system unavailability, POPIA violations</div></div>
+        <div class="field"><div class="fl">Financial risk</div><div class="fv">Market movements, liquidity, credit exposure, model risk, valuation errors</div></div>
+        <div class="field"><div class="fl">People risk</div><div class="fv">Key person dependency, conduct, skills gaps, succession failures</div></div>
+        <div class="field"><div class="fl">Strategic risk</div><div class="fv">Strategy failure, competitive disruption, business model obsolescence</div></div>
+        <div class="field"><div class="fl">Reputational risk</div><div class="fv">Media incidents, regulatory censure, client complaints, conduct failures</div></div>
+        <div class="field"><div class="fl">Investment risk</div><div class="fv">Concentration, Reg 28 limit breaches, mandate breaches, benchmark deviation</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BU REGISTERS -->
+<div id="rm-buregisters" class="page">
+  <div class="ph">
+    <div>
+      <div class="pt">Business unit risk registers</div>
+      <div class="ps">Document R-03 · Three BU registers feeding Group register · Owner: HODs + Risk Manager · Quarterly refresh</div>
+    </div>
+    <span class="badge b-w">1 of 3 outdated</span>
+  </div>
+
+  <div class="alert a-w">
+    <div class="abar"></div>
+    <div class="abody">
+      <div class="atitle">Distribution (Pty) Ltd risk register — outdated</div>
+      <div class="adesc">Distribution subsidiary risk register last updated Q1 2025. Q2 refresh overdue. Risk Manager (Thabo Mokoena) to visit Distribution and facilitate register update by 31 July 2025. Until refreshed, Distribution risks are carried at Q1 assessment in the Group register — may understate current risk position.</div>
+    </div>
+  </div>
+
+  <div class="three-col">
+    <div class="card">
+      <div class="ch"><span class="ct">Asset Management (Pty) Ltd</span><span class="badge b-s">Current — Q2</span></div>
+      <div class="field"><div class="fl">Total risks</div><div class="fv">14 risks (2 high, 5 medium, 7 low)</div></div>
+      <div class="field"><div class="fl">Top risk</div><div class="fv">Cyber breach — investment systems (High)</div></div>
+      <div class="field"><div class="fl">Reg 28 compliance</div><div class="fv">All limits within band — monitored monthly</div></div>
+      <div class="field"><div class="fl">Key controls</div><div class="fv">Investment limits system, dual authorisation, independent valuation</div></div>
+      <div class="field"><div class="fl">HOD sign-off</div><div class="fv">CIO — signed 5 June 2025</div></div>
+      <div class="field"><div class="fl">GRC review</div><div class="fv">Thabo Mokoena — reviewed 10 June 2025</div></div>
+      <div style="margin-top:10px;padding:8px;background:var(--color-background-success);border-radius:var(--border-radius-md);font-size:11px;color:var(--color-text-success);">No risk appetite breaches. All treatment plans on track. Cyber IRP refresh flagged as dependency.</div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">Pension Fund Admin (Pty) Ltd</span><span class="badge b-s">Current — Q2</span></div>
+      <div class="field"><div class="fl">Total risks</div><div class="fv">11 risks (1 high, 4 medium, 6 low)</div></div>
+      <div class="field"><div class="fl">Top risk</div><div class="fv">Member statement delays — Pension Funds Act s13A (High)</div></div>
+      <div class="field"><div class="fl">Actuarial risk</div><div class="fv">Actuarial assumptions reviewed — adequate per actuary</div></div>
+      <div class="field"><div class="fl">Key controls</div><div class="fv">Checklist-based filing, dual sign-off, actuary review</div></div>
+      <div class="field"><div class="fl">HOD sign-off</div><div class="fv">PF Admin CEO — signed 6 June 2025</div></div>
+      <div class="field"><div class="fl">GRC review</div><div class="fv">Thabo Mokoena — reviewed 10 June 2025</div></div>
+      <div style="margin-top:10px;padding:8px;background:var(--color-background-warning);border-radius:var(--border-radius-md);font-size:11px;color:var(--color-text-warning);">Member statement gap being remediated. Treatment plan: complete all outstanding statements by Aug 2025. On track.</div>
+    </div>
+
+    <div class="card" style="border-color:var(--color-border-warning);border-style:dashed;">
+      <div class="ch"><span class="ct">Distribution (Pty) Ltd</span><span class="badge b-w">Q1 — outdated</span></div>
+      <div class="field"><div class="fl">Total risks (Q1)</div><div class="fv">9 risks (1 high, 3 medium, 5 low) — stale</div></div>
+      <div class="field"><div class="fl">Top risk (Q1)</div><div class="fv">Acting board representative — governance gap (High)</div></div>
+      <div class="field"><div class="fl">FICA compliance</div><div class="fv">CDD training 91% — 3 staff outstanding</div></div>
+      <div class="field"><div class="fl">Key controls</div><div class="fv">FICA CDD procedures, AML training, complaints register</div></div>
+      <div class="field"><div class="fl">HOD sign-off</div><div class="fv">Not yet — Q2 refresh pending</div></div>
+      <div class="field"><div class="fl">GRC review</div><div class="fv">Visit scheduled — 31 July 2025</div></div>
+      <div style="margin-top:10px;padding:8px;background:var(--color-background-warning);border-radius:var(--border-radius-md);font-size:11px;color:var(--color-text-warning);">Q2 refresh overdue. Risk Manager visiting 31 July. Permanent board rep target Aug 2025. Risk position may have changed since Q1.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">BU risk register — standard template fields</span></div>
+    <table class="tbl">
+      <thead><tr><th>Field</th><th>Description</th><th>Required</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Risk ID</td><td>Unique identifier linking BU risk to Group register (e.g., BU-AM-001)</td><td><span class="badge b-s">Mandatory</span></td><td>GRC assigns on creation</td></tr>
+        <tr><td>Risk description</td><td>Clear, concise statement of what could go wrong and why</td><td><span class="badge b-s">Mandatory</span></td><td>HOD + Risk Manager</td></tr>
+        <tr><td>Risk category</td><td>Compliance, operational, technology, financial, people, strategic</td><td><span class="badge b-s">Mandatory</span></td><td>Risk taxonomy (R-01)</td></tr>
+        <tr><td>Inherent score</td><td>Impact (1–5) × Likelihood (1–5) — pre-control</td><td><span class="badge b-s">Mandatory</span></td><td>HOD assessment</td></tr>
+        <tr><td>Current controls</td><td>List all controls currently mitigating the risk</td><td><span class="badge b-s">Mandatory</span></td><td>HOD + Internal Audit</td></tr>
+        <tr><td>Control effectiveness</td><td>Rated 1–5 per control; averaged for residual calculation</td><td><span class="badge b-s">Mandatory</span></td><td>Risk Manager</td></tr>
+        <tr><td>Residual score</td><td>Calculated by GRC tool — post-control risk rating</td><td><span class="badge b-s">Mandatory</span></td><td>GRC calculator</td></tr>
+        <tr><td>Treatment option</td><td>Avoid / Reduce / Transfer / Accept</td><td><span class="badge b-s">Mandatory</span></td><td>HOD + Divan Gerber</td></tr>
+        <tr><td>Treatment plan</td><td>Specific actions, owner, and target completion date</td><td><span class="badge b-s">Mandatory if High+</span></td><td>HOD</td></tr>
+        <tr><td>KRI linkage</td><td>Link to the KRI(s) that monitor this risk (from R-04)</td><td><span class="badge b-n">Recommended</span></td><td>Risk Manager</td></tr>
+        <tr><td>Last reviewed</td><td>Date HOD last reviewed and confirmed risk assessment</td><td><span class="badge b-s">Mandatory</span></td><td>HOD signature</td></tr>
+        <tr><td>Next review date</td><td>Quarterly by default; monthly if Critical or High</td><td><span class="badge b-s">Mandatory</span></td><td>GRC calendar</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- KRI LIBRARY -->
+<div id="rm-kri" class="page">
+  <div class="ph">
+    <div>
+      <div class="pt">Key risk indicator (KRI) library</div>
+      <div class="ps">Document R-04 · 24 KRIs across 6 risk categories · Owner: Risk Manager · Monthly monitoring · Thresholds Board approved</div>
+    </div>
+    <span class="badge b-s">24 KRIs active</span>
+  </div>
+
+  <div class="alert a-i">
+    <div class="abar"></div>
+    <div class="abody">
+      <div class="atitle">How KRIs work in this programme</div>
+      <div class="adesc">KRIs are forward-looking metrics that signal a change in the Group's risk profile before a loss event occurs. Each KRI has three thresholds: Green (within appetite), Amber (approaching limit — heightened monitoring), and Red (limit breached — immediate escalation to Divan Gerber and ARC). The Risk Manager produces a KRI dashboard monthly for the GRC Committee.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Compliance risk KRIs</span></div>
+    <div class="kri-row"><div class="kri-dot" style="background:var(--color-text-success);"></div><div class="kri-body"><div class="kri-name">Regulatory submission on-time rate</div><div class="kri-meta">Amber: &lt;95% · Red: &lt;90% · Current: 100%</div></div><div class="kri-val">100%</div><div class="kri-trend" style="color:var(--color-text-success);">→</div></div>
+    <div class="kri-row"><div class="kri-dot" style="background:var(--color-text-success);"></div><div class="kri-body"><div class="kri-name">Compliance training completion rate</div><div class="kri-meta">Amber: &lt;90% · Red: &lt;80% · Current: 88%</div></div><div class="kri-val">88%</div><div class="kri-trend" style="color:var(--color-text-warning);">↓</div></div>
+    <div class="kri-row"><div class="kri-dot" style="background:var(--color-text-danger);"></div><div class="kri-body"><div class="kri-name">Number of material regulatory breaches</div><div class="kri-meta">Amber: 1 · Red: 2+ · Current: 0 (Green, but watch)</div></div><div class="kri-val">0</div><div class="kri-trend" style="color:var(--color-text-success);">→</div></div>
+    <div class="kri-row"><div class="kri-dot" style="background:var(--color-text-success);"></div><div class="kri-body"><div class="kri-name">Outstanding FSCA regulatory actions</div><div class="kri-meta">Amber: 1 · Red: 2+ · Current: 0</div></div><div class="kri-val">0</div><div class="kri-trend" style="color:var(--color-text-success);">→</div></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Technology / cyber risk KRIs</span></div>
+    <div class="kri-row"><div class="kri-dot" style="background:#E8A838;"></div><div class="kri-body"><div class="kri-name">Days since Incident Response Plan last tested</div><div class="kri-meta">Amber: &gt;365 days · Red: &gt;540 days · Current: 540 days</div></div><div class="kri-val">540d</div><div class="kri-trend" style="color:var(--color-text-danger);">↑</div></div>
+    <div class="kri-row"><div class="kri-dot" style="background:var(--color-text-success);"></div><div class="kri-body"><div class="kri-name">Critical security patches applied within SLA</div><div class="kri-meta">Amber: &lt;95% · Red: &lt;85% · Current: 97%</div></div><div class="kri-val">97%</div><div class="kri-trend" style="color:var(--color-text-success);">↑</div></div>
+    <div class="kri-row"><div class="kri-dot" style="background:var(--color-text-success);"></div><div class="kri-body"><div class="kri-name">Phishing simulation failure rate (staff)</div><div class="kri-meta">Amber: &gt;15% · Red: &gt;25% · Current: 11%</div></div><div class="kri-val">11%</div><div class="kri-trend" style="color:var(--color-text-success);">↓</div></div>
+    <div class="kri-row"><div class="kri-dot" style="background:var(--color-text-success);"></div><div class="kri-body"><div class="kri-name">Data backup recovery test — success rate</div><div class="kri-meta">Amber: &lt;98% · Red: &lt;95% · Current: 100%</div></div><div class="kri-val">100%</div><div class="kri-trend" style="color:var(--color-text-success);">→</div></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Financial &amp; investment risk KRIs</span></div>
+    <div class="kri-row"><div class="kri-dot" style="background:var(--color-text-success);"></div><div class="kri-body"><div class="kri-name">Regulation 28 — largest limit utilisation</div><div class="kri-meta">Amber: &gt;90% of limit · Red: at or above limit · Current: equity at 91% (68% of 75% limit)</div></div><div class="kri-val">91%</div><div class="kri-trend" style="color:var(--color-text-warning);">↑</div></div>
+    <div class="kri-row"><div class="kri-dot" style="background:var(--color-text-success);"></div><div class="kri-body"><div class="kri-name">Single issuer concentration (% of portfolio)</div><div class="kri-meta">Amber: &gt;4% · Red: at or above 5% limit · Current: 4.2%</div></div><div class="kri-val">4.2%</div><div class="kri-trend" style="color:var(--color-text-warning);">↑</div></div>
+    <div class="kri-row"><div class="kri-dot" style="background:var(--color-text-success);"></div><div class="kri-body"><div class="kri-name">Operational loss events exceeding R100K</div><div class="kri-meta">Amber: 3+ in quarter · Red: 5+ in quarter · Current: 1</div></div><div class="kri-val">1</div><div class="kri-trend" style="color:var(--color-text-success);">→</div></div>
+    <div class="kri-row"><div class="kri-dot" style="background:var(--color-text-success);"></div><div class="kri-body"><div class="kri-name">Aggregate operational loss YTD (R000s)</div><div class="kri-meta">Amber: &gt;R7.5M · Red: &gt;R15M · Current: R1.2M</div></div><div class="kri-val">R1.2M</div><div class="kri-trend" style="color:var(--color-text-success);">→</div></div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="ch"><span class="ct">AML / FICA risk KRIs</span></div>
+      <div class="kri-row"><div class="kri-dot" style="background:#E8A838;"></div><div class="kri-body"><div class="kri-name">CDD backlog (clients without current CDD)</div><div class="kri-meta">Amber: &gt;5 · Red: &gt;20 · Current: 12</div></div><div class="kri-val">12</div><div class="kri-trend" style="color:var(--color-text-warning);">↑</div></div>
+      <div class="kri-row"><div class="kri-dot" style="background:var(--color-text-success);"></div><div class="kri-body"><div class="kri-name">Transaction monitoring false-positive rate</div><div class="kri-meta">Amber: &gt;40% · Red: &gt;60% · Current: 34%</div></div><div class="kri-val">34%</div><div class="kri-trend" style="color:var(--color-text-success);">↓</div></div>
+      <div class="kri-row"><div class="kri-dot" style="background:var(--color-text-success);"></div><div class="kri-body"><div class="kri-name">STR filing within regulatory timeframe</div><div class="kri-meta">Amber: any late · Red: 2+ late · Current: 3 filed, all on time</div></div><div class="kri-val">100%</div><div class="kri-trend" style="color:var(--color-text-success);">→</div></div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="ct">People &amp; conduct risk KRIs</span></div>
+      <div class="kri-row"><div class="kri-dot" style="background:var(--color-text-success);"></div><div class="kri-body"><div class="kri-name">Key individual fit &amp; proper compliance rate</div><div class="kri-meta">Amber: &lt;100% · Red: any lapsed approval · Current: 1 CPD gap</div></div><div class="kri-val">75%</div><div class="kri-trend" style="color:var(--color-text-warning);">↓</div></div>
+      <div class="kri-row"><div class="kri-dot" style="background:var(--color-text-success);"></div><div class="kri-body"><div class="kri-name">Staff turnover rate — GRC function</div><div class="kri-meta">Amber: &gt;15% · Red: &gt;25% · Current: 0%</div></div><div class="kri-val">0%</div><div class="kri-trend" style="color:var(--color-text-success);">→</div></div>
+      <div class="kri-row"><div class="kri-dot" style="background:var(--color-text-success);"></div><div class="kri-body"><div class="kri-name">Conduct incidents reported</div><div class="kri-meta">Amber: 3 in quarter · Red: 5+ or 1 material · Current: 2</div></div><div class="kri-val">2</div><div class="kri-trend" style="color:var(--color-text-success);">→</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOLERANCE LIMITS -->
+<div id="rm-tolerance" class="page">
+  <div class="ph">
+    <div>
+      <div class="pt">Risk tolerance limits schedule</div>
+      <div class="ps">Document R-05 · Version 2.3 · Owner: Divan Gerber · Board approved January 2025 · Annual review</div>
+    </div>
+    <span class="badge b-s">Board approved — Jan 2025</span>
+  </div>
+
+  <div class="alert a-i">
+    <div class="abar"></div>
+    <div class="abody">
+      <div class="atitle">Relationship between risk appetite and tolerance limits</div>
+      <div class="adesc">The Risk Appetite Statement sets the Board's overall posture toward risk (qualitative). This Tolerance Limits Schedule translates that into quantitative thresholds for each risk category — defining precisely at what point escalation, treatment, or cessation of an activity is required. Two breaches of these limits are currently active.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Quantitative tolerance limits — by risk category</span></div>
+    <table class="tbl">
+      <thead><tr><th>Risk category</th><th>Metric</th><th>Green (within appetite)</th><th>Amber (heightened monitoring)</th><th>Red (limit breached — escalate)</th><th>Current</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Regulatory / compliance</td><td>Material breaches per year</td><td>0</td><td>1 minor</td><td>1 material or 3+ minor</td><td>0</td><td><span class="badge b-s">Green</span></td></tr>
+        <tr><td>Regulatory / compliance</td><td>On-time submission rate</td><td>100%</td><td>95–99%</td><td>&lt;95%</td><td>100%</td><td><span class="badge b-s">Green</span></td></tr>
+        <tr><td>Financial — operational</td><td>Single event loss</td><td>&lt;R1M</td><td>R1M–R5M</td><td>&gt;R5M</td><td>R0</td><td><span class="badge b-s">Green</span></td></tr>
+        <tr><td>Financial — operational</td><td>Aggregate annual loss</td><td>&lt;R7.5M</td><td>R7.5M–R15M</td><td>&gt;R15M</td><td>R1.2M</td><td><span class="badge b-s">Green</span></td></tr>
+        <tr><td>Investment — Reg 28</td><td>Equity exposure</td><td>&lt;70% of 75% limit</td><td>70–100% of limit</td><td>At or above limit</td><td>91% utilised</td><td><span class="badge b-w">Amber</span></td></tr>
+        <tr><td>Investment — Reg 28</td><td>Single issuer exposure</td><td>&lt;80% of 5% limit</td><td>80–100% of limit</td><td>At or above limit</td><td>84% utilised</td><td><span class="badge b-w">Amber</span></td></tr>
+        <tr><td>Technology / cyber</td><td>IRP tested within 12 months</td><td>Yes</td><td>12–18 months ago</td><td>&gt;18 months ago</td><td>18 months</td><td><span class="badge b-d">Red — breach</span></td></tr>
+        <tr><td>AML / FICA</td><td>CDD backlog clients</td><td>0–5</td><td>6–20</td><td>&gt;20</td><td>12</td><td><span class="badge b-w">Amber</span></td></tr>
+        <tr><td>AML / FICA</td><td>STR filed outside timeframe</td><td>0</td><td>1</td><td>2+</td><td>0</td><td><span class="badge b-s">Green</span></td></tr>
+        <tr><td>People / conduct</td><td>KI fit &amp; proper compliance</td><td>100%</td><td>1 KI with gap being remediated</td><td>Any lapsed FSCA approval</td><td>1 CPD gap</td><td><span class="badge b-w">Amber</span></td></tr>
+        <tr><td>People / conduct</td><td>GRC team vacancies</td><td>0</td><td>1 vacancy &gt;60 days</td><td>2+ vacancies or critical role &gt;90 days</td><td>1 vacancy</td><td><span class="badge b-w">Amber</span></td></tr>
+        <tr><td>Reputational</td><td>Material media incidents</td><td>0</td><td>1 manageable</td><td>1 material or regulatory censure</td><td>0</td><td><span class="badge b-s">Green</span></td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:12px;padding:10px;background:var(--color-background-danger);border-radius:var(--border-radius-md);font-size:11px;color:var(--color-text-danger);font-weight:500;">Red breach: IRP not tested within 18 months — exceeds Red threshold. Immediate treatment required. Divan Gerber has escalated to ARC. IRP refresh due 31 July 2025. This breach must be resolved before Q3 ARC meeting.</div>
+  </div>
+</div>
+
+<!-- STRESS TESTING -->
+<div id="rm-stress" class="page">
+  <div class="ph">
+    <div>
+      <div class="pt">Stress testing &amp; scenario analysis</div>
+      <div class="ps">Document R-06 · Annual report + ad hoc · Owner: Risk Manager · ARC approved · FY 2024 scenarios completed</div>
+    </div>
+    <span class="badge b-s">FY2024 complete</span>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="ch"><span class="ct">Methodology</span></div>
+      <div class="block"><div class="bt">Purpose of stress testing</div><div class="bb">Stress testing examines the Group's resilience under severe but plausible adverse scenarios. It goes beyond the risk register by testing what happens when multiple risks materialise simultaneously or when a single severe event causes cascading failures. Results inform risk appetite, capital planning, and contingency preparation.</div></div>
+      <div class="block"><div class="bt">Frequency and governance</div><div class="bb">Annual stress test cycle conducted by Risk Manager with GRC input. Results presented to ARC and Board annually. Ad hoc stress tests commissioned by Divan Gerber following material market events or regulatory changes. SARB may request specific stress test scenarios as part of prudential supervision.</div></div>
+      <div class="block"><div class="bt">Scenario development</div><div class="bb">Scenarios developed using historical data, regulatory guidance, and expert judgment. Each scenario specifies the trigger event, transmission mechanism, financial impact estimate, and operational impact. Scenarios reviewed by CFO and Divan Gerber before testing.</div></div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="ct">FY2025 scenario programme</span></div>
+      <div class="field"><div class="fl">Scenarios planned</div><div class="fv">6 scenarios — 4 from FY2024 refreshed, 2 new (COFI and AI risk)</div></div>
+      <div class="field"><div class="fl">Completion target</div><div class="fv">Q3 2025 (by 30 September 2025)</div></div>
+      <div class="field"><div class="fl">Owner</div><div class="fv">Risk Manager (Thabo Mokoena) — facilitated by Divan Gerber</div></div>
+      <div class="field"><div class="fl">Stakeholders</div><div class="fv">CFO, CIO, COO, IT Manager, all HODs</div></div>
+      <div class="field"><div class="fl">Output</div><div class="fv">Stress test report to ARC Oct 2025. Board receives summary Nov 2025.</div></div>
+      <div class="field"><div class="fl">New scenarios FY2025</div><div class="fv">1. COFI Act implementation — licensing disruption scenario. 2. AI-driven fraud — novel financial crime scenario.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">FY 2024 scenario results — summary</span></div>
+    <div class="scenario-card">
+      <div class="sc-header"><span class="sc-title">Scenario 1: Major cyber breach — data exfiltration</span><span class="badge b-d">Severe</span></div>
+      <div class="sc-body">Assumed: ransomware attack encrypts core investment management system and exfiltrates 50,000 client records. System unavailability for 5 business days. Result: estimated financial impact R18M (fines, remediation, legal costs). Regulatory notification to FSCA and Information Regulator required within 72 hours. Reputational damage assessed as material. Gap identified: IRP insufficient for ransomware scenario — now flagged as Critical risk R-002.</div>
+      <div class="sc-impacts"><span class="sc-impact">Financial: R18M</span><span class="sc-impact">Operational: 5 days downtime</span><span class="sc-impact">Regulatory: FSCA + IR notification</span><span class="sc-impact">Reputational: material</span></div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-header"><span class="sc-title">Scenario 2: Simultaneous FSCA inspection + key person departure</span><span class="badge b-w">Significant</span></div>
+      <div class="sc-body">Assumed: FSCA conducts unannounced routine inspection while Compliance Officer is on extended leave. Result: temporary reduction in regulatory response capability. Estimated cost: R2M (external consultant engagement). Gap identified: succession plan for Compliance Officer role insufficient. Action: cross-training programme initiated, cross-trained risk analyst identified as backup.</div>
+      <div class="sc-impacts"><span class="sc-impact">Financial: R2M</span><span class="sc-impact">Operational: response delay risk</span><span class="sc-impact">People: succession gap</span></div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-header"><span class="sc-title">Scenario 3: SA greylisting escalation — FATF</span><span class="badge b-w">Significant</span></div>
+      <div class="sc-body">Assumed: SA escalated to FATF blacklist, triggering correspondent banking restrictions and increased regulatory scrutiny of all SA-licensed FSPs. Result: estimated 15% reduction in offshore investment capacity, R5M compliance remediation cost, enhanced AML monitoring requirements. Resilience finding: current FICA programme adequate for baseline but enhanced due diligence capacity insufficient for blacklist-level requirements.</div>
+      <div class="sc-impacts"><span class="sc-impact">Financial: R5M</span><span class="sc-impact">Investment: 15% capacity reduction</span><span class="sc-impact">AML: enhanced requirements</span></div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-header"><span class="sc-title">Scenario 4: Pension fund market crash — Reg 28 breach</span><span class="badge b-i">Moderate</span></div>
+      <div class="sc-body">Assumed: 30% equity market decline causes portfolio to breach Reg 28 equity limit without active trading. Result: immediate reporting obligation to FSCA, rebalancing required within 30 days. Estimated rebalancing cost: R800K in transaction costs. Resilience finding: current monitoring is monthly — too infrequent for rapid market moves. Daily Reg 28 monitoring recommended for equity positions above 80% of limit.</div>
+      <div class="sc-impacts"><span class="sc-impact">Financial: R800K</span><span class="sc-impact">Regulatory: FSCA reporting</span><span class="sc-impact">Investment: forced rebalancing</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTROL REGISTER -->
+<div id="rm-controls" class="page">
+  <div class="ph">
+    <div>
+      <div class="pt">Control effectiveness assessment register</div>
+      <div class="ps">Document R-07 · 68 controls mapped · Owner: Risk Manager + HODs · Quarterly testing · Rated 1–5</div>
+    </div>
+    <span class="badge b-s">Q2 2025 current</span>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Control effectiveness rating scale</span></div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;">
+      <div style="text-align:center;padding:10px 8px;background:var(--color-background-danger);border-radius:var(--border-radius-md);"><div style="font-family:var(--font-mono);font-size:20px;font-weight:500;color:var(--color-text-danger);">1</div><div style="font-size:10px;font-weight:500;color:var(--color-text-danger);margin-top:3px;">Ineffective</div><div style="font-size:10px;color:var(--color-text-danger);">Control absent or consistently fails</div></div>
+      <div style="text-align:center;padding:10px 8px;background:var(--color-background-danger);border-radius:var(--border-radius-md);"><div style="font-family:var(--font-mono);font-size:20px;font-weight:500;color:var(--color-text-danger);">2</div><div style="font-size:10px;font-weight:500;color:var(--color-text-danger);margin-top:3px;">Weak</div><div style="font-size:10px;color:var(--color-text-danger);">Partially operating, significant gaps</div></div>
+      <div style="text-align:center;padding:10px 8px;background:var(--color-background-warning);border-radius:var(--border-radius-md);"><div style="font-family:var(--font-mono);font-size:20px;font-weight:500;color:var(--color-text-warning);">3</div><div style="font-size:10px;font-weight:500;color:var(--color-text-warning);margin-top:3px;">Adequate</div><div style="font-size:10px;color:var(--color-text-warning);">Generally operating, minor gaps</div></div>
+      <div style="text-align:center;padding:10px 8px;background:var(--color-background-success);border-radius:var(--border-radius-md);"><div style="font-family:var(--font-mono);font-size:20px;font-weight:500;color:var(--color-text-success);">4</div><div style="font-size:10px;font-weight:500;color:var(--color-text-success);margin-top:3px;">Strong</div><div style="font-size:10px;color:var(--color-text-success);">Consistently operating effectively</div></div>
+      <div style="text-align:center;padding:10px 8px;background:var(--color-background-success);border-radius:var(--border-radius-md);"><div style="font-family:var(--font-mono);font-size:20px;font-weight:500;color:var(--color-text-success);">5</div><div style="font-size:10px;font-weight:500;color:var(--color-text-success);margin-top:3px;">Excellent</div><div style="font-size:10px;color:var(--color-text-success);">Best practice, fully automated</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Selected key controls — Q2 2025 assessment</span></div>
+    <div class="ctrl-row">
+      <div class="ctrl-eff ce-high">4.2</div>
+      <div class="ctrl-body"><div class="ctrl-name">Regulation 28 limit monitoring system</div><div class="ctrl-desc">Automated daily system checking portfolio exposures against Reg 28 limits. Alerts sent to CIO and Compliance Officer if utilisation exceeds 80% of any limit. Monthly formal report to Investment Committee. Tested quarterly — last test passed.</div></div>
+      <span class="badge b-s">Strong</span>
+    </div>
+    <div class="ctrl-row">
+      <div class="ctrl-eff ce-med">2.8</div>
+      <div class="ctrl-body"><div class="ctrl-name">Cyber Incident Response Plan</div><div class="ctrl-desc">IRP documented but last tested 18 months ago — exceeds 12-month requirement. Ransomware and POPIA notification scenarios not yet incorporated. Rated weak due to age and missing scenarios. Refresh underway — due 31 July 2025. Control effectiveness expected to increase to 4.0 post-refresh.</div></div>
+      <span class="badge b-d">Weak</span>
+    </div>
+    <div class="ctrl-row">
+      <div class="ctrl-eff ce-high">4.5</div>
+      <div class="ctrl-body"><div class="ctrl-name">FICA CDD onboarding procedures</div><div class="ctrl-desc">Structured CDD checklist applied to all new clients. EDD triggered automatically for PEPs and high-risk jurisdictions. Two-person sign-off required. External legal opinion obtained for complex cases. Ongoing monitoring for 12 months post-onboarding. Minor gap: 12 existing clients in remediation backlog.</div></div>
+      <span class="badge b-s">Strong</span>
+    </div>
+    <div class="ctrl-row">
+      <div class="ctrl-eff ce-high">4.0</div>
+      <div class="ctrl-body"><div class="ctrl-name">Sanctions screening — daily batch processing</div><div class="ctrl-desc">All clients and counterparties screened daily against OFAC, UN, EU, and local UNSC lists. False positives reviewed within 24 hours. Screening rules reviewed quarterly. Zero confirmed matches YTD. 4 false positives cleared through enhanced review.</div></div>
+      <span class="badge b-s">Strong</span>
+    </div>
+    <div class="ctrl-row">
+      <div class="ctrl-eff ce-med">3.2</div>
+      <div class="ctrl-body"><div class="ctrl-name">Third-party supplier due diligence</div><div class="ctrl-desc">DDQ process exists but 3 critical suppliers have assessments older than 24 months. New enhanced DDQ framework being rolled out Q3 2025. Annual re-assessment schedule to be implemented. Control rated adequate but below target pending full rollout of enhanced process.</div></div>
+      <span class="badge b-w">Adequate</span>
+    </div>
+    <div class="ctrl-row">
+      <div class="ctrl-eff ce-high">4.8</div>
+      <div class="ctrl-body"><div class="ctrl-name">SARB prudential return preparation and submission</div><div class="ctrl-desc">Monthly return prepared by Finance with dual GRC sign-off. Checklist-based process with predecessor review. Zero late submissions in 24 months. Automated pre-submission completeness check. CFO and Head of GRC both approve before submission.</div></div>
+      <span class="badge b-s">Excellent</span>
+    </div>
+    <div class="ctrl-row">
+      <div class="ctrl-eff ce-med">2.5</div>
+      <div class="ctrl-body"><div class="ctrl-name">POPIA personal information management</div><div class="ctrl-desc">Privacy notices and consent forms in place for new clients. However, data mapping exercise incomplete for 4 of 7 business units. Retention schedules not yet formalised. No automated data subject request tracker. Control rated weak — significant work required to reach adequate level. Target: adequate (3.5) by Oct 2025.</div></div>
+      <span class="badge b-d">Weak</span>
+    </div>
+  </div>
+</div>
+
+<!-- LOSS DATABASE -->
+<div id="rm-lossdb" class="page">
+  <div class="ph">
+    <div>
+      <div class="pt">Risk event &amp; loss database</div>
+      <div class="ps">Document R-08 · Live database · Owner: Risk Manager · All events &gt;R10K captured · Quarterly summary to ARC</div>
+    </div>
+    <span class="badge b-s">Live — active</span>
+  </div>
+
+  <div class="four-col">
+    <div class="metric"><div class="ml">Events recorded YTD</div><div class="mv">11</div><div class="md">All categories</div></div>
+    <div class="metric"><div class="ml">Total gross loss YTD</div><div class="mv">R1.2M</div><div class="md">vs R15M annual limit</div></div>
+    <div class="metric"><div class="ml">Recovered / insured</div><div class="mv">R0.4M</div><div class="md up">33% recovery rate</div></div>
+    <div class="metric"><div class="ml">Net loss YTD</div><div class="mv">R0.8M</div><div class="md up">Well within tolerance</div></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Loss event register — FY 2025 YTD</span></div>
+    <table class="tbl">
+      <thead><tr><th>Event ID</th><th>Date</th><th>Category</th><th>Description</th><th>Gross loss</th><th>Recovery</th><th>Net loss</th><th>Root cause</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">LE-001</td><td>Jan 2025</td><td><span class="badge b-i" style="font-size:9px;">Compliance</span></td><td>FICA CDD deficiency — 2 client files</td><td>R45K</td><td>R0</td><td>R45K</td><td>Process gap — remediated</td><td><span class="badge b-s">Closed</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">LE-002</td><td>Feb 2025</td><td><span class="badge b-i" style="font-size:9px;">Operational</span></td><td>System outage — investment platform, 4 hours</td><td>R320K</td><td>R320K</td><td>R0</td><td>Vendor fault — covered by SLA</td><td><span class="badge b-s">Closed</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">LE-003</td><td>Feb 2025</td><td><span class="badge b-i" style="font-size:9px;">People</span></td><td>Payroll error — overpayment, 3 staff</td><td>R68K</td><td>R68K</td><td>R0</td><td>Manual process — automated fix in progress</td><td><span class="badge b-s">Closed</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">LE-004</td><td>Mar 2025</td><td><span class="badge b-i" style="font-size:9px;">Financial</span></td><td>Investment valuation adjustment — pricing error</td><td>R215K</td><td>R0</td><td>R215K</td><td>Model error — independent pricing implemented</td><td><span class="badge b-s">Closed</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">LE-005</td><td>Apr 2025</td><td><span class="badge b-i" style="font-size:9px;">Technology</span></td><td>Phishing attempt — staff credential compromise</td><td>R180K</td><td>R0</td><td>R180K</td><td>Social engineering — awareness training enhanced</td><td><span class="badge b-s">Closed</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">LE-006</td><td>May 2025</td><td><span class="badge b-i" style="font-size:9px;">Operational</span></td><td>Document destruction — incorrect records</td><td>R22K</td><td>R0</td><td>R22K</td><td>Process failure — records management updated</td><td><span class="badge b-s">Closed</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">LE-007</td><td>May 2025</td><td><span class="badge b-i" style="font-size:9px;">Compliance</span></td><td>Late SARB data field — corrected same day</td><td>R0</td><td>R0</td><td>R0</td><td>Data entry error — dual check added</td><td><span class="badge b-s">Closed</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">LE-008</td><td>Jun 2025</td><td><span class="badge b-i" style="font-size:9px;">Financial</span></td><td>FX settlement delay — client portfolio</td><td>R310K</td><td>R0</td><td>R310K</td><td>Counterparty delay — SLA under review</td><td><span class="badge b-w">Open</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Loss distribution by category — YTD</span></div>
+    <div style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;"><span style="color:var(--color-text-secondary);">Financial / valuation</span><span style="font-family:var(--font-mono);font-weight:500;">R525K (44%)</span></div>
+      <div class="loss-bar-wrap"><div class="loss-bar" style="width:44%;background:var(--color-text-info);"></div></div>
+    </div>
+    <div style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;"><span style="color:var(--color-text-secondary);">Technology / cyber</span><span style="font-family:var(--font-mono);font-weight:500;">R180K (15%)</span></div>
+      <div class="loss-bar-wrap"><div class="loss-bar" style="width:15%;background:var(--color-text-warning);"></div></div>
+    </div>
+    <div style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;"><span style="color:var(--color-text-secondary);">Compliance</span><span style="font-family:var(--font-mono);font-weight:500;">R45K (4%)</span></div>
+      <div class="loss-bar-wrap"><div class="loss-bar" style="width:4%;background:var(--color-text-danger);"></div></div>
+    </div>
+    <div style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;"><span style="color:var(--color-text-secondary);">Operational (excl. recovered)</span><span style="font-family:var(--font-mono);font-weight:500;">R22K (2%)</span></div>
+      <div class="loss-bar-wrap"><div class="loss-bar" style="width:2%;background:#888780;"></div></div>
+    </div>
+    <div style="margin-bottom:0;">
+      <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;"><span style="color:var(--color-text-secondary);">Recovered / insured (offset)</span><span style="font-family:var(--font-mono);font-weight:500;">-R388K</span></div>
+      <div class="loss-bar-wrap"><div class="loss-bar pb-g" style="width:33%;"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- EMERGING RISKS -->
+<div id="rm-emerging" class="page">
+  <div class="ph">
+    <div>
+      <div class="pt">Emerging risk watch list</div>
+      <div class="ps">Document R-09 · Quarterly update · Owner: Divan Gerber · GRC Committee reviewed · Q2 2025</div>
+    </div>
+    <span class="badge b-s">Q2 2025 current</span>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Emerging risks — Q2 2025 watch list</span></div>
+    <table class="tbl">
+      <thead><tr><th>Risk</th><th>Category</th><th>Horizon</th><th>Potential impact</th><th>Likelihood</th><th>Watch level</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>COFI Act implementation disruption</td><td><span class="badge b-i" style="font-size:9px;">Regulatory</span></td><td>12–18 months</td><td>Licence reclassification, new conduct obligations</td><td>High</td><td><span class="badge b-d">Priority watch</span></td><td>COFI workstream activated — Q3 briefing to Board</td></tr>
+        <tr><td>AI-driven financial fraud / deepfakes</td><td><span class="badge b-i" style="font-size:9px;">Technology</span></td><td>6–24 months</td><td>Client impersonation, authorisation bypass, investment fraud</td><td>Medium</td><td><span class="badge b-w">Active watch</span></td><td>FY2025 stress test scenario. Controls gap assessment Q3</td></tr>
+        <tr><td>FATF mutual evaluation — SA response</td><td><span class="badge b-i" style="font-size:9px;">Regulatory</span></td><td>Ongoing</td><td>Enhanced AML requirements, correspondent banking risk</td><td>High</td><td><span class="badge b-d">Priority watch</span></td><td>FIC engagement maintained. AML programme review Q3</td></tr>
+        <tr><td>Crypto-asset regulation (FSCA)</td><td><span class="badge b-i" style="font-size:9px;">Regulatory</span></td><td>6–12 months</td><td>New registration requirements if crypto exposure exists</td><td>Low</td><td><span class="badge b-s">Monitor</span></td><td>Investment policy excludes crypto — minimal exposure. Monitor FSCA guidance.</td></tr>
+        <tr><td>Climate / ESG regulatory disclosure</td><td><span class="badge b-i" style="font-size:9px;">Strategic</span></td><td>18–36 months</td><td>Mandatory ESG reporting, Reg 28 ESG amendments possible</td><td>Medium</td><td><span class="badge b-w">Active watch</span></td><td>ESG policy to be developed Q1 2026. Monitor NT guidance.</td></tr>
+        <tr><td>Interest rate cycle — pension liability impact</td><td><span class="badge b-i" style="font-size:9px;">Financial</span></td><td>12–24 months</td><td>Defined benefit pension fund liability changes</td><td>Medium</td><td><span class="badge b-w">Active watch</span></td><td>Actuary engaged. Stress test scenario included in FY2025 programme.</td></tr>
+        <tr><td>SARB prudential standards update</td><td><span class="badge b-i" style="font-size:9px;">Regulatory</span></td><td>12–18 months</td><td>New capital and liquidity requirements</td><td>Medium</td><td><span class="badge b-w">Active watch</span></td><td>Regulatory correspondence RC-031 under analysis. CFO and GRC jointly monitoring.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- RISK CULTURE -->
+<div id="rm-culture" class="page">
+  <div class="ph">
+    <div>
+      <div class="pt">Risk culture survey &amp; results</div>
+      <div class="ps">Document R-10 · Annual · Owner: Divan Gerber / HR · FY 2025 survey planned Q4 · FY 2024 results below</div>
+    </div>
+    <span class="badge b-w">FY25 planned Q4</span>
+  </div>
+
+  <div class="alert a-w">
+    <div class="abar"></div>
+    <div class="abody">
+      <div class="atitle">FY 2025 risk culture survey — not yet conducted</div>
+      <div class="adesc">The FY 2025 risk culture survey is planned for Q4 2025 (October / November). Survey instrument has been updated by Divan Gerber and HR based on FY 2024 learnings. Results will be presented to the ARC at the November 2025 meeting and to the full Board in January 2026.</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="ch"><span class="ct">FY 2024 survey results — by dimension</span></div>
+      <div style="margin-bottom:11px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span style="color:var(--color-text-secondary);">Awareness of risk framework &amp; policies</span><span style="font-family:var(--font-mono);font-weight:500;">3.8 / 5</span></div><div class="pb-wrap"><div class="pb pb-g" style="width:76%;"></div></div></div>
+      <div style="margin-bottom:11px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span style="color:var(--color-text-secondary);">Confidence to escalate risk concerns</span><span style="font-family:var(--font-mono);font-weight:500;">3.5 / 5</span></div><div class="pb-wrap"><div class="pb pb-a" style="width:70%;"></div></div></div>
+      <div style="margin-bottom:11px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span style="color:var(--color-text-secondary);">Tone from leadership on risk management</span><span style="font-family:var(--font-mono);font-weight:500;">4.1 / 5</span></div><div class="pb-wrap"><div class="pb pb-g" style="width:82%;"></div></div></div>
+      <div style="margin-bottom:11px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span style="color:var(--color-text-secondary);">Understanding of personal risk responsibilities</span><span style="font-family:var(--font-mono);font-weight:500;">3.2 / 5</span></div><div class="pb-wrap"><div class="pb pb-a" style="width:64%;"></div></div></div>
+      <div style="margin-bottom:11px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span style="color:var(--color-text-secondary);">Quality of risk training received</span><span style="font-family:var(--font-mono);font-weight:500;">3.4 / 5</span></div><div class="pb-wrap"><div class="pb pb-a" style="width:68%;"></div></div></div>
+      <div style="margin-bottom:0;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span style="color:var(--color-text-secondary);">Overall risk culture score</span><span style="font-family:var(--font-mono);font-weight:500;">3.6 / 5</span></div><div class="pb-wrap"><div class="pb pb-a" style="width:72%;"></div></div></div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="ct">FY 2024 findings &amp; FY 2025 actions</span></div>
+      <div class="block"><div class="bt">Key finding 1: Personal risk responsibility unclear</div><div class="bb">Only 3.2/5 — staff uncertain how their role connects to the risk framework. Action: GRC embedded risk ownership into all job descriptions and performance scorecards by Q2 2025. FY2025 survey target: 3.8/5.</div></div>
+      <div class="block"><div class="bt">Key finding 2: Escalation confidence below target</div><div class="bb">3.5/5 — some staff reluctant to escalate for fear of blame. Action: "No blame" escalation protocol communicated by CEO. Whistle-blower channel relaunched with enhanced awareness campaign. Target: 4.0/5.</div></div>
+      <div class="block"><div class="bt">Key finding 3: Risk training quality rated adequate only</div><div class="bb">3.4/5 — existing training too generic, not role-specific. Action: GRC redesigning risk training into three tracks (operational staff, managers, senior leadership) for rollout Q3 2025. Target: 4.0/5.</div></div>
+      <div style="margin-top:10px;padding:10px;background:var(--color-background-info);border-radius:var(--border-radius-md);font-size:11px;color:var(--color-text-info);">FY 2025 survey target: overall culture score of 4.0/5 — reflecting the maturity improvement programme. Survey instrument ready. Launch planned October 2025.</div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:1rem;">
+    <button onclick="sendPrompt('Now build all the Compliance Management artifacts for the GRC program')" style="padding:10px 24px;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);border:0.5px solid var(--color-border-secondary);">Continue to Compliance artifacts ↗</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+function showRM(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nt').forEach(t=>t.classList.remove('active'));
+  document.getElementById('rm-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
